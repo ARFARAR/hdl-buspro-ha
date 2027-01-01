@@ -1,0 +1,37 @@
+name: Unknown device
+description: A device of your bus is listed as unknown, or is recognized as the wrong kind
+title: "Unknown device type 0x"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `python3 tools/hdl_scan.py`: it ends with a text about every type code it does not know.
+        Please leave out what tells of your home: names of rooms, IP addresses, whole recordings of the bus.
+  - type: textarea
+    id: scan
+    attributes:
+      label: What the scan says about the device
+      description: The text at the end of the output of tools/hdl_scan.py, or the type code from the diagnostics.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model printed on the device
+      description: As on its label. If you cannot read the label, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: function
+    attributes:
+      label: What the device does
+      description: For example "four relays", "two curtains", "wall panel with a temperature sensor".
+    validations:
+      required: true
+  - type: textarea
+    id: telegrams
+    attributes:
+      label: What it sends when you use it
+      description: Lines of tools/hdl_scan.py --listen 60 while you press its button or switch its load, and what you did.
+      render: text

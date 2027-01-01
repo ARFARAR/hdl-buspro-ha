@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "confirm": {
+        "title": "Bus gateway found",
+        "description": "The HDL Buspro gateway is heard at {gateway}. Only telegrams from this address will be accepted. Add it?"
+      }
+    },
+    "abort": {
+      "no_gateway": "No HDL Buspro gateway was heard on the network. Check that the bus is powered and that Home Assistant is on the gateway's network, then try again.",
+      "cannot_listen": "UDP port {port} cannot be opened: {error}. Another program on this computer probably holds it. Stop that program and try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HDL Buspro options",
+        "description": "Everything here is optional. Without a profile the integration shows what the bus tells by itself; the channels of a room controller stay hidden until the profile lists them.",
+        "data": {
+          "control": "Allow control",
+          "profile": "Profile of the house"
+        },
+        "data_description": {
+          "control": "While off, the devices are only shown and every command is refused.",
+          "profile": "YAML with the sections channels, floor_heating, ac and heat_pump, described in the documentation of the integration. Always write addresses in quotes, also as keys: \"3.10\", because YAML reads 3.10 as the number 3.1, another device. List both relays of every curtain pair of a room controller under protect."
+        }
+      }
+    },
+    "error": {
+      "bad_profile": "The profile cannot be used. {error}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      }
+    },
+    "binary_sensor": {
+      "state": {
+        "name": "State {part}"
+      }
+    },
+    "switch": {
+      "channel": {
+        "name": "Channel {part}"
+      }
+    },
+    "light": {
+      "channel": {
+        "name": "Channel {part}"
+      }
+    },
+    "cover": {
+      "curtain": {
+        "name": "Curtain {part}"
+      }
+    },
+    "climate": {
+      "ac": {
+        "name": "AC {part}"
+      },
+      "floor_heating": {
+        "name": "Floor heating {part}"
+      }
+    },
+    "select": {
+      "heat_pump_mode": {
+        "name": "Heat pump mode",
+        "state": {
+          "heating": "Heating",
+          "cooling": "Cooling"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "bad_profile": {
+      "message": "The profile in the options cannot be used: {error}"
+    },
+    "cannot_listen": {
+      "message": "No connection to the bus gateway {gateway} on UDP port {port}: {error}"
+    },
+    "control_forbidden": {
+      "message": "The bus refused the command: {error}"
+    },
+    "unknown_device": {
+      "message": "The bus device is not known yet: {error}"
+    },
+    "command_failed": {
+      "message": "The bus device did not confirm the command."
+    },
+    "whole_degrees": {
+      "message": "The device takes whole degrees, not {temperature}."
+    },
+    "follower": {
+      "message": "This unit follows another AC controller: change that one instead."
+    }
+  }
+}

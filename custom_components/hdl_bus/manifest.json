@@ -1,0 +1,14 @@
+{
+  "domain": "hdl_bus",
+  "name": "HDL Buspro",
+  "codeowners": ["@ARFARAR"],
+  "config_flow": true,
+  "dependencies": ["persistent_notification"],
+  "documentation": "https://github.com/ARFARAR/hdl-buspro-ha",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ARFARAR/hdl-buspro-ha/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}
